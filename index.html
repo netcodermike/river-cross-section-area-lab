@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Place depth samples and compare area estimates across a synthetic stream section.">
+  <title>River Cross-Section Area Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab river">
+  <div class="intro"><div><h1>River Cross-Section Area Lab</h1><p>Place depth samples and compare area estimates across a synthetic stream section.</p></div><a href="https://github.com/netcodermike/river-cross-section-area-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Streambed transect</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Cross-section with depth stations and filled water area below the surface"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <label>Transect<select id="preset"><option value="pool">Outer-bank pool</option><option value="shoal">Mid-channel shoal</option><option value="plane">Even-sided channel</option><option value="custom">Custom points</option></select></label>
+        <label>Area shading<select id="method"><option value="trapezoid">Trapezoids</option><option value="left">Left-end rectangles</option><option value="right">Right-end rectangles</option></select></label>
+        <label>Selected sample<select id="station"></select></label>
+        <form id="edit">
+          <div class="fields"><label>Offset (m)<input id="offset" type="number" min="0.01" max="19.99" step="any" required></label><label>Depth (m)<input id="depth" type="number" min="0" max="6" step="any" required></label></div>
+          <div class="actions"><button type="submit">Save sample</button><button id="add" type="button">New sample</button><button id="remove" type="button">Remove sample</button></div>
+        </form>
+        <p id="edit-note" aria-live="polite"></p>
+      <details><summary>How it works</summary><p>The banks are fixed at zero depth. Between samples, rectangles use either endpoint’s depth and trapezoids use their mean. None of the estimates accounts for detail that was missed between samples.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
